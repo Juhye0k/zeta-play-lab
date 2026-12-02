@@ -7,12 +7,13 @@
       "device": "전화",
       "star_filter": "all",
       "started": "2026-12-02T13:54:48.795Z",
-      "scrolls": 109,
-      "unique": 2320,
+      "scrolls": 142,
+      "unique": 2860,
       "ended": null,
-      "termination": null,
-      "last_published": "2026-11-01",
+      "termination": "waiting_for_collection_choice",
+      "last_published": "2026-10-25",
       "prelaunch_batches": 0,
+      "paused_at": "2026-12-02T14:18:57Z",
       "runs": [
         {
           "source": "https://play.google.com/store/apps/details?id=com.scatterlab.messenger&hl=ko&gl=KR",
@@ -34,12 +35,13 @@
           "device": "전화",
           "star_filter": "all",
           "started": "2026-12-02T13:54:48.795Z",
-          "scrolls": 109,
-          "unique": 2200,
+          "scrolls": 142,
+          "unique": 2860,
           "ended": null,
-          "termination": null,
-          "last_published": "2026-11-01",
-          "prelaunch_batches": 0
+          "termination": "waiting_for_collection_choice",
+          "last_published": "2026-10-25",
+          "prelaunch_batches": 0,
+          "paused_at": "2026-12-02T14:18:57Z"
         }
       ]
     },
@@ -49,11 +51,12 @@
       "device": "전화",
       "star_filter": "all",
       "started": "2026-12-02T14:04:23.039Z",
-      "scrolls": 71,
-      "unique": 2220,
+      "scrolls": 121,
+      "unique": 2440,
       "ended": null,
-      "termination": null,
-      "last_published": "2026-10-30",
+      "termination": "waiting_for_collection_choice",
+      "last_published": "2026-07-19",
+      "paused_at": "2026-12-02T14:18:57Z",
       "runs": [
         {
           "source": "https://play.google.com/store/apps/details?id=com.scatterlab.messenger&hl=ko&gl=KR",
@@ -74,11 +77,12 @@
           "device": "전화",
           "star_filter": "all",
           "started": "2026-12-02T14:04:23.039Z",
-          "scrolls": 71,
-          "unique": 1440,
+          "scrolls": 121,
+          "unique": 2440,
           "ended": null,
-          "termination": null,
-          "last_published": "2026-10-30"
+          "termination": "waiting_for_collection_choice",
+          "last_published": "2026-07-19",
+          "paused_at": "2026-12-02T14:18:57Z"
         }
       ]
     },
@@ -196,24 +200,24 @@
       }
     }
   },
-  "unique_play_observed": 3769,
-  "overlap_between_play_sorts": 771,
+  "unique_play_observed": 4342,
+  "overlap_between_play_sorts": 958,
   "exclusions": {
     "pre_zeta": 0,
-    "no_hangul_or_empty": 10,
+    "no_hangul_or_empty": 15,
     "duplicate_long_body": 0
   },
-  "records": 3787,
+  "records": 4355,
   "source_counts": {
-    "google_play_kr": 3759,
+    "google_play_kr": 4327,
     "chattier": 15,
     "dcinside": 10,
     "blog": 2,
     "press_firsthand": 1
   },
-  "written_records": 3784,
-  "manual_records": 78,
-  "manual_with_text": 75,
+  "written_records": 4352,
+  "manual_records": 83,
+  "manual_with_text": 80,
   "manual_positive_or_enabler_attributed": 38,
   "play_period": [
     "2025-06-26",
@@ -224,52 +228,52 @@
     "2026-11-30"
   ],
   "play_star_histogram": {
-    "1": 1717,
-    "2": 490,
-    "3": 541,
-    "4": 360,
-    "5": 651
+    "1": 1966,
+    "2": 586,
+    "3": 606,
+    "4": 415,
+    "5": 754
   },
   "play_by_month": {
     "2026-11": 2221,
-    "2026-10": 1039,
-    "2026-09": 286,
-    "2026-08": 139,
-    "2026-07": 38,
-    "2026-06": 31,
+    "2026-10": 1421,
+    "2026-09": 332,
+    "2026-08": 230,
+    "2026-07": 64,
+    "2026-06": 54,
     "2026-04": 4,
     "2025-06": 1
   },
   "play_topic_mentions": {
-    "ads": 1735,
-    "moderation": 1215,
-    "pricing": 725,
-    "reliability": 539,
-    "narrative": 533,
-    "memory": 526,
-    "immersion": 241,
-    "authorship": 238,
-    "persona": 169,
-    "archive": 164,
-    "media": 118,
-    "discovery": 85,
-    "agency": 76,
-    "companionship": 65,
-    "editing": 55,
-    "choices": 31,
-    "snapshot": 14,
-    "branch": 8,
+    "ads": 1971,
+    "moderation": 1357,
+    "pricing": 845,
+    "narrative": 621,
+    "reliability": 621,
+    "memory": 612,
+    "immersion": 272,
+    "authorship": 266,
+    "persona": 193,
+    "archive": 187,
+    "media": 125,
+    "discovery": 100,
+    "agency": 89,
+    "companionship": 74,
+    "editing": 67,
+    "choices": 40,
+    "snapshot": 20,
+    "branch": 11,
+    "bookmark": 5,
     "status_panel": 4,
-    "voice": 3,
-    "bookmark": 3,
-    "wand": 1
+    "voice": 4,
+    "wand": 3
   },
-  "play_fun_word": 621,
+  "play_fun_word": 707,
   "play_text_signals": {
-    "unclear": 1093,
-    "mixed_signal": 1007,
-    "negative_signal": 987,
-    "positive_signal": 672
+    "unclear": 1292,
+    "mixed_signal": 1139,
+    "negative_signal": 1132,
+    "positive_signal": 764
   },
   "reviewed_factors": {
     "pricing": 15,
@@ -290,12 +294,30 @@
     "voice": 1
   },
   "reviewed_stances": {
-    "mixed": 50,
-    "negative": 14,
+    "mixed": 51,
+    "negative": 18,
     "positive": 9,
     "descriptive": 2
   },
   "historical_annotations_not_returned": [],
+  "signal_check": {
+    "reviewed_play": 55,
+    "with_signal": 49,
+    "matched_manual": 30,
+    "pairs": {
+      "mixed_signal / mixed": 24,
+      "mixed_signal / negative": 7,
+      "positive_signal / mixed": 6,
+      "negative_signal / negative": 5,
+      "unclear / negative": 4,
+      "negative_signal / mixed": 3,
+      "positive_signal / negative": 2,
+      "unclear / positive": 1,
+      "unclear / mixed": 1,
+      "positive_signal / positive": 1,
+      "mixed_signal / positive": 1
+    }
+  },
   "topics": {
     "memory": "기억과 설정 유지",
     "editing": "답변 수정과 재생성",

@@ -32,7 +32,8 @@ for(const name of ['latest','relevant','other']){
       union.set(r.id,{...r,seen_in:[name]});
     }
   }
-  observations[name]=name==='other'?runs.at(-1):{...runs.at(-1),unique:seenInMode.size,runs};
+  const furthest=runs.reduce((best,r)=>r.unique>=best.unique?r:best,runs[0]);
+  observations[name]=name==='other'?runs.at(-1):{...runs.at(-1),unique:seenInMode.size,last_published:furthest.last_published,runs};
 }
 const records=[];
 const hashes=new Set();
@@ -64,8 +65,18 @@ const play=records.filter(r=>r.source==='google_play_kr');
 const reviewed=records.filter(r=>r.method==='reviewed'&&r.text_present);
 const bounds=a=>a.length?[a.map(x=>x.published).sort().at(0),a.map(x=>x.published).sort().at(-1)]:[];
 const overlap=[...union.values()].filter(r=>r.seen_in.includes('relevant')&&r.seen_in.includes('latest')).length;
+const manualPlay=play.filter(r=>r.method==='reviewed'&&r.text_present);
+const mappedSignals={positive_signal:'positive',negative_signal:'negative',mixed_signal:'mixed'};
+const predicted=manualPlay.filter(r=>mappedSignals[r.text_signal]);
+const validation={
+  reviewed_play:manualPlay.length, with_signal:predicted.length,
+  matched_manual:predicted.filter(r=>mappedSignals[r.text_signal]===r.stance).length,
+  pairs:countBy(manualPlay,r=>r.text_signal+' / '+r.stance),
+};
+const observedTimes=[observations.other.observed,...['latest','relevant'].flatMap(k=>observations[k].runs.map(s=>s.ended??s.started))];
+const snapshotDate=new Date(Math.max(...observedTimes.map(Date.parse))+9*3600000).toISOString().slice(0,10);
 const index={
-  as_of_kst:'2026-12-02', sources:observations, unique_play_observed:[...union.values()].filter(r=>r.source==='google_play_kr').length,
+  as_of_kst:snapshotDate, sources:observations, unique_play_observed:[...union.values()].filter(r=>r.source==='google_play_kr').length,
   overlap_between_play_sorts:overlap, exclusions:exclusion, records:records.length, source_counts:countBy(records,r=>r.source),
   written_records:records.filter(r=>r.text_present).length, manual_records:records.filter(r=>r.method==='reviewed').length,
   manual_with_text:reviewed.length, manual_positive_or_enabler_attributed:reviewed.filter(r=>r.fun_evidence.length).length,
@@ -74,6 +85,7 @@ const index={
   play_fun_word:play.filter(r=>r.fun_word).length, play_text_signals:countBy(play,r=>r.text_signal),
   reviewed_factors:countBy(reviewed,r=>r.fun_evidence), reviewed_stances:countBy(reviewed,r=>r.stance),
   historical_annotations_not_returned:absent,
+  signal_check:validation,
   topics:Object.fromEntries(Object.entries(themes).map(([k,[ko]])=>[k,ko])),
 };
 for(const [name,data] of [['reviews.jsonl',records.map(r=>JSON.stringify(r)).join('\n')+'\n'],['index.json',JSON.stringify(index,null,2)+'\n']]){
@@ -85,6 +97,8 @@ const fmt=n=>Number(n).toLocaleString('ko-KR');
 const {latest,relevant}=observations;
 function finish(s) {
   if(!s.termination) return '점검 시점까지 진행 중';
+  if(s.termination==='waiting_for_collection_choice') return '이 지점에서 스냅샷 보존. 목록 끝 미확인';
+  if(s.termination==='closed_at_verified_checkpoint') return '검증된 체크포인트에서 종료. 목록 끝 미확인';
   if(s.termination==='four_idle_checks_at_bottom') return '하단 대기 4회 동안 추가 카드 없음';
   if(s.termination==='passed_zeta_launch_twice_latest_sort') return '최신순에서 제타 출시 전 기록에 도달';
   if(s.termination==='error') return '브라우저 또는 접근 오류로 중단';
@@ -93,16 +107,17 @@ function finish(s) {
 const factors=Object.entries(index.reviewed_factors).filter(([k])=>k!=='pricing').slice(0,6).map(([k,n])=>themes[k][0]+' '+n+'건').join(', ');
 const top=Object.entries(index.play_topic_mentions).slice(0,6).map(([k,n])=>themes[k][0]+' '+fmt(n)+'건').join(', ');
 const month=Object.entries(index.play_by_month)[0];
+const appleCount=index.source_counts.apple_kr??0, ch=observations.other.chattier;
 const snapshot=[
   '<!-- snapshot:start -->',
-  '**2026년 12월 2일 대한민국 공개 화면에서 중복 제거 후 '+fmt(index.records)+'건을 기록했다.** Google Play의 한국어 텍스트 '+fmt(play.length)+'건, 챗티어 평가 '+(index.source_counts.chattier??0)+'건, 국내 커뮤니티 사용글 '+(index.source_counts.dcinside??0)+'건, 블로그 '+(index.source_counts.blog??0)+'건, 기자 체험기 '+(index.source_counts.press_firsthand??0)+'건이다. 글이 있는 자료는 '+fmt(index.written_records)+'건이다. 출처 전체 역사에서 이용자가 남긴 모든 리뷰를 뜻하지 않는다.',
+  '**'+snapshotDate+' 기준 대한민국 공개 화면에서 중복 제거 후 '+fmt(index.records)+'건을 기록했다.** Google Play의 한국어 텍스트 '+fmt(play.length)+'건, 한국 App Store '+appleCount+'건, 챗티어 평가 '+(index.source_counts.chattier??0)+'건, 국내 커뮤니티 사용글 '+(index.source_counts.dcinside??0)+'건, 블로그 '+(index.source_counts.blog??0)+'건, 기자 체험기 '+(index.source_counts.press_firsthand??0)+'건이다. 글이 있는 자료는 '+fmt(index.written_records)+'건이다. 출처 전체 역사에서 이용자가 남긴 모든 리뷰를 뜻하지 않는다.',
   '',
   '| 공개 목록 | 관측한 범위 | 마지막 확인 |',
   '|---|---|---|',
   '| Google Play 최신순 | '+fmt(latest.unique)+'개 고유 ID | '+(latest.last_published??'미확인')+' 게시물까지. '+finish(latest)+' |',
   '| Google Play 관련성순 | '+fmt(relevant.unique)+'개 고유 ID | 마지막 묶음의 끝은 '+(relevant.last_published??'미확인')+'. 날짜순이 아니다. '+finish(relevant)+' |',
-  '| Apple 한국 | 현재 피드 0건 | 최신·유용순 1·2페이지 모두 비었고 다음 링크 없음 |',
-  '| 챗티어 | 표기된 15건 중 15건 확인 | 본문·장단점 12건, 별점·항목만 3건 |',
+  '| Apple 한국 | 현재 피드 '+appleCount+'건 | '+(appleCount?'페이지별 결과는 집계 JSON에 기록':'최신·유용순 1·2페이지 모두 비었고 다음 링크 없음')+' |',
+  '| 챗티어 | 표기된 '+ch.declared[0]+'건 중 '+ch.unique+'건 확인 | 본문·장단점 '+ch.with_text+'건, 별점·항목만 '+(ch.unique-ch.with_text)+'건 |',
   '| 블로그·국내 커뮤니티·기자 직접 체험 | 선별한 '+fmt((index.source_counts.blog??0)+(index.source_counts.dcinside??0)+(index.source_counts.press_firsthand??0))+'개 원문 | 개별 사례. 전체 게시글 수는 알 수 없음 |',
   '',
   'Play 두 정렬에서 겹친 ID는 '+fmt(overlap)+'개다. 관측한 고유 ID '+fmt(index.unique_play_observed)+'개 중 한글·본문 기준으로 '+fmt(exclusion.no_hangul_or_empty)+'개, 출시 전 '+fmt(exclusion.pre_zeta)+'개, 긴 본문이 같은 추가 중복 '+fmt(exclusion.duplicate_long_body)+'개를 제외했다. Play의 게시 시점은 '+index.play_period.join(' ~ ')+'이며, 가장 많이 수록한 '+month[0]+'의 글은 '+fmt(month[1])+'건이다. 스토어가 표시하는 총 평점에는 글 없는 평가가 섞이므로 조사 달성률을 계산할 분모로 쓰지 않았다.',
@@ -110,6 +125,8 @@ const snapshot=[
   '**본문을 읽고 평가한 '+fmt(index.manual_with_text)+'건 중 '+fmt(index.manual_positive_or_enabler_attributed)+'건에서 구체적인 재미나 이용상 이점이 확인됐다.** 복수 응답으로 '+factors+'이었다. 무료·비용 같은 이용 조건은 '+(index.reviewed_factors.pricing??0)+'건이었다. 작성 길이와 별점, 기능을 고려해 원문을 골랐으므로 이 수치는 재확인할 사례의 수를 나타낸다.',
   '',
   'Play '+fmt(play.length)+'건의 언급 건수는 '+top+'이었다. 수기 검토한 글에는 읽고 확인한 주제를, 나머지에는 표현 규칙을 적용했다. 예컨대 기억을 칭찬한 글과 망각을 지적한 글은 모두 기억에 포함된다. 수집한 글의 불만과 호감을 함께 나타내므로 제품의 인기 순위로 해석할 수 없다.',
+  '',
+  '표현 규칙을 검산한 Play 원문 '+validation.reviewed_play+'건 중 방향을 제시한 글은 '+validation.with_signal+'건이었다. 그중 '+validation.matched_manual+'건만 직접 읽은 전체 평가와 같았다. 별점, 긍·부정 단어, 주제 언급 횟수만으로 특정 기능을 좋아한다고 결론 내리지 않는 이유다.',
   '<!-- snapshot:end -->',
 ].join('\n');
 const readme=path.join(root,'README.md');
