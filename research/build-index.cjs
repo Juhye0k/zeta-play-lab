@@ -1,6 +1,7 @@
 // Merge collection checkpoints, apply verified notes and regenerate the static index.
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { themes } = require('./codebook.cjs');
 const root=__dirname, work=path.join(root,'work');
 const readJSONL = file => fs.readFileSync(file,'utf8').trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
@@ -13,6 +14,7 @@ for(const line of fs.readFileSync(path.join(root,'annotations.tsv'),'utf8').trim
 const union=new Map();
 const exclusion={pre_zeta:0,no_hangul_or_empty:0,duplicate_long_body:0};
 const observations={};
+let longestNewestRun=[];
 for(const name of ['latest','relevant','other']){
   const candidates=[name,name+'-checked'].filter(key=>fs.existsSync(path.join(work,key+'.jsonl')));
   if(!candidates.length) throw Error('Missing source '+name);
@@ -20,6 +22,7 @@ for(const name of ['latest','relevant','other']){
   const seenInMode=new Set();
   for(const run of candidates){
     const records=readJSONL(path.join(work,run+'.jsonl'));
+    if(name==='latest' && records.length>=longestNewestRun.length) longestNewestRun=records;
     runs.push(JSON.parse(fs.readFileSync(path.join(work,run+'-status.json'),'utf8')));
     for(const r of records){
       seenInMode.add(r.id);
@@ -75,6 +78,31 @@ const validation={
 };
 const observedTimes=[observations.other.observed,...['latest','relevant'].flatMap(k=>observations[k].runs.map(s=>s.ended??s.started))];
 const snapshotDate=new Date(Math.max(...observedTimes.map(Date.parse))+9*3600000).toISOString().slice(0,10);
+// Audit the last complete calendar month in one continuous latest-first UI traversal.
+// Merging two sorts first would erase the chronology needed to make this statement.
+const currentMonthStart=new Date(snapshotDate.slice(0,7)+'-01T00:00:00Z');
+const monthEnd=new Date(currentMonthStart.getTime()-86400000).toISOString().slice(0,10);
+const monthStart=monthEnd.slice(0,7)+'-01';
+const monthRows=longestNewestRun.filter(r=>r.published>=monthStart&&r.published<=monthEnd);
+const monthIds=new Set(monthRows.map(r=>r.id));
+const finalById=new Map(records.map(r=>[r.id,r]));
+const monthlyKept=monthRows.map(r=>finalById.get(r.id)).filter(Boolean);
+const previousMonthIndex=longestNewestRun.findIndex(r=>r.published<monthStart);
+const orderedUnique=new Set(longestNewestRun.map(r=>r.id)).size;
+const reversals=longestNewestRun.filter((r,i)=>i>0&&r.published>longestNewestRun[i-1].published).length;
+const monthAudit={
+  scope:'google_play_kr/전화/전체 별점/최신순 공개 화면', from:monthStart,to:monthEnd,
+  traversed_both_bounds:longestNewestRun[0]?.published>=monthEnd && previousMonthIndex>0,
+  chronological_reversals:reversals, sequence_rows:longestNewestRun.length, sequence_unique:orderedUnique,
+  sequence_first:longestNewestRun[0]?.published,sequence_last:longestNewestRun.at(-1)?.published,
+  observed_ids:monthIds.size, kept_in_corpus:monthlyKept.length, dropped:monthIds.size-monthlyKept.length,
+  raw_by_date:countBy(monthRows,r=>r.published),kept_by_date:countBy(monthlyKept,r=>r.published),
+  topic_mentions_kept:countBy(monthlyKept,r=>r.topics),directly_reviewed_kept:monthlyKept.filter(r=>r.method==='reviewed').length,
+  kept_stars:countBy(monthlyKept,r=>r.stars),first_row_after_window:previousMonthIndex>0?{id:longestNewestRun[previousMonthIndex].id,date:longestNewestRun[previousMonthIndex].published}:null,
+  extra_monthly_ids_in_merged_corpus:play.filter(r=>r.published>=monthStart && r.published<=monthEnd && !monthIds.has(r.id)).length,
+  sha256_all_observed_ids_in_ui_order:crypto.createHash('sha256').update(monthRows.map(r=>r.id).join('\n')).digest('hex'),
+};
+monthAudit.bounded_ui_census=monthAudit.traversed_both_bounds && !reversals && longestNewestRun.length===orderedUnique && monthRows.length===monthIds.size;
 const index={
   as_of_kst:snapshotDate, sources:observations, unique_play_observed:[...union.values()].filter(r=>r.source==='google_play_kr').length,
   overlap_between_play_sorts:overlap, exclusions:exclusion, records:records.length, source_counts:countBy(records,r=>r.source),
@@ -86,6 +114,7 @@ const index={
   reviewed_factors:countBy(reviewed,r=>r.fun_evidence), reviewed_stances:countBy(reviewed,r=>r.stance),
   historical_annotations_not_returned:absent,
   signal_check:validation,
+  complete_calendar_month_from_newest_ui:monthAudit,
   topics:Object.fromEntries(Object.entries(themes).map(([k,[ko]])=>[k,ko])),
 };
 for(const [name,data] of [['reviews.jsonl',records.map(r=>JSON.stringify(r)).join('\n')+'\n'],['index.json',JSON.stringify(index,null,2)+'\n']]){
@@ -112,6 +141,7 @@ const snapshot=[
   '<!-- snapshot:start -->',
   '**'+snapshotDate+' 기준 대한민국 공개 화면에서 중복 제거 후 '+fmt(index.records)+'건을 기록했다.** Google Play의 한국어 텍스트 '+fmt(play.length)+'건, 한국 App Store '+appleCount+'건, 챗티어 평가 '+(index.source_counts.chattier??0)+'건, 국내 커뮤니티 사용글 '+(index.source_counts.dcinside??0)+'건, 블로그 '+(index.source_counts.blog??0)+'건, 기자 체험기 '+(index.source_counts.press_firsthand??0)+'건이다. 글이 있는 자료는 '+fmt(index.written_records)+'건이다. 출처 전체 역사에서 이용자가 남긴 모든 리뷰를 뜻하지 않는다.',
   '',
+  ...(monthAudit.bounded_ui_census ? ['날짜 순서를 사후 검증한 결과, **'+monthStart+'부터 '+monthEnd+'까지 한국 Play 전화·전체 별점·최신순 공개 목록에 표시된 리뷰 '+fmt(monthAudit.observed_ids)+'건을 전부 확인했고, 한국어 본문 '+fmt(monthAudit.kept_in_corpus)+'건을 수록했다.** 한 세션에서 '+monthAudit.sequence_first+'부터 '+monthAudit.sequence_last+'까지 '+fmt(monthAudit.sequence_rows)+'개 ID가 중복이나 날짜 역전 없이 이어졌다. 이 달의 '+Object.keys(monthAudit.raw_by_date).length+'일 모두 글이 있었고 이전 달로 넘어가는 첫 리뷰의 날짜는 '+monthAudit.first_row_after_window.date+'로 확인했다. 이 결과는 당시 공개 목록의 기간 전수다. 삭제·비노출 글과 다른 기기·정렬의 노출 여부는 알 수 없다. 일별 관측 건수, 수록 건수와 ID 순서 검증값은 [집계 JSON](index.json)의 `complete_calendar_month_from_newest_ui`에 있다.',''] : []),
   '| 공개 목록 | 관측한 범위 | 마지막 확인 |',
   '|---|---|---|',
   '| Google Play 최신순 | '+fmt(latest.unique)+'개 고유 ID | '+(latest.last_published??'미확인')+' 게시물까지. '+finish(latest)+' |',
