@@ -1,0 +1,324 @@
+{
+  "as_of_kst": "2026-12-02",
+  "sources": {
+    "latest": {
+      "source": "https://play.google.com/store/apps/details?id=com.scatterlab.messenger&hl=ko&gl=KR",
+      "mode": "latest",
+      "device": "전화",
+      "star_filter": "all",
+      "started": "2026-12-02T13:54:48.795Z",
+      "scrolls": 109,
+      "unique": 2320,
+      "ended": null,
+      "termination": null,
+      "last_published": "2026-11-01",
+      "prelaunch_batches": 0,
+      "runs": [
+        {
+          "source": "https://play.google.com/store/apps/details?id=com.scatterlab.messenger&hl=ko&gl=KR",
+          "mode": "latest",
+          "device": "전화",
+          "star_filter": "all",
+          "started": "2026-12-02T13:40:09.703Z",
+          "scrolls": 115,
+          "unique": 2320,
+          "ended": "2026-12-02T13:49:55.298Z",
+          "termination": "stopped_to_reduce_browser_memory",
+          "last_published": "2026-10-31",
+          "prelaunch_batches": 0,
+          "end_time_basis": "last checkpoint"
+        },
+        {
+          "source": "https://play.google.com/store/apps/details?id=com.scatterlab.messenger&hl=ko&gl=KR",
+          "mode": "latest",
+          "device": "전화",
+          "star_filter": "all",
+          "started": "2026-12-02T13:54:48.795Z",
+          "scrolls": 109,
+          "unique": 2200,
+          "ended": null,
+          "termination": null,
+          "last_published": "2026-11-01",
+          "prelaunch_batches": 0
+        }
+      ]
+    },
+    "relevant": {
+      "source": "https://play.google.com/store/apps/details?id=com.scatterlab.messenger&hl=ko&gl=KR",
+      "mode": "relevant",
+      "device": "전화",
+      "star_filter": "all",
+      "started": "2026-12-02T14:04:23.039Z",
+      "scrolls": 71,
+      "unique": 2220,
+      "ended": null,
+      "termination": null,
+      "last_published": "2026-10-30",
+      "runs": [
+        {
+          "source": "https://play.google.com/store/apps/details?id=com.scatterlab.messenger&hl=ko&gl=KR",
+          "mode": "relevant",
+          "device": "전화",
+          "star_filter": "all",
+          "started": "2026-12-02T13:40:32.549Z",
+          "scrolls": 110,
+          "unique": 2220,
+          "ended": "2026-12-02T13:49:48.055Z",
+          "termination": "stopped_to_reduce_browser_memory",
+          "last_published": "2026-06-19",
+          "end_time_basis": "last checkpoint"
+        },
+        {
+          "source": "https://play.google.com/store/apps/details?id=com.scatterlab.messenger&hl=ko&gl=KR",
+          "mode": "relevant",
+          "device": "전화",
+          "star_filter": "all",
+          "started": "2026-12-02T14:04:23.039Z",
+          "scrolls": 71,
+          "unique": 1440,
+          "ended": null,
+          "termination": null,
+          "last_published": "2026-10-30"
+        }
+      ]
+    },
+    "other": {
+      "observed": "2026-12-02T13:58:03.972Z",
+      "apple": [
+        {
+          "url": "https://itunes.apple.com/kr/rss/customerreviews/page=1/id=1619030760/sortby=mostrecent/json",
+          "status": 200,
+          "entries": 0,
+          "next": null
+        },
+        {
+          "url": "https://itunes.apple.com/kr/rss/customerreviews/page=2/id=1619030760/sortby=mostrecent/json",
+          "status": 200,
+          "entries": 0,
+          "next": null
+        },
+        {
+          "url": "https://itunes.apple.com/kr/rss/customerreviews/page=1/id=1619030760/sortby=mosthelpful/json",
+          "status": 200,
+          "entries": 0,
+          "next": null
+        },
+        {
+          "url": "https://itunes.apple.com/kr/rss/customerreviews/page=2/id=1619030760/sortby=mosthelpful/json",
+          "status": 200,
+          "entries": 0,
+          "next": null
+        }
+      ],
+      "chattier": {
+        "url": "https://chattier.kr/s/zeta/reviews",
+        "pages": [
+          "https://chattier.kr/s/zeta/reviews"
+        ],
+        "declared": [
+          15
+        ],
+        "unique": 15,
+        "with_text": 12
+      },
+      "firsthand": [
+        {
+          "id": "BLOG-6MONTH",
+          "url": "https://babydream0606.tistory.com/1",
+          "status": 200
+        },
+        {
+          "id": "BLOG-FIRST",
+          "url": "https://playing03.tistory.com/83",
+          "status": 200
+        },
+        {
+          "id": "DC-ZETAW-27522",
+          "url": "https://gall.dcinside.com/mini/board/view/?id=zetaw&no=27522",
+          "status": 200
+        },
+        {
+          "id": "DC-ZETAAI-11363",
+          "url": "https://enter.dcinside.com/mgallery/board/view/?id=zetaai&no=11363&page=1",
+          "status": 200
+        },
+        {
+          "id": "DC-ZETAM-3250",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=zetam&no=3250",
+          "status": 200
+        },
+        {
+          "id": "DC-ZETAW-11049",
+          "url": "https://gall.dcinside.com/mini/board/view/?id=zetaw&no=11049",
+          "status": 200
+        },
+        {
+          "id": "DC-ZETAW-68643",
+          "url": "https://gall.dcinside.com/mini/board/view/?id=zetaw&no=68643",
+          "status": 200
+        },
+        {
+          "id": "DC-ZETAW-70398",
+          "url": "https://gall.dcinside.com/mini/board/view/?id=zetaw&no=70398",
+          "status": 200
+        },
+        {
+          "id": "DC-ZETAW-69621",
+          "url": "https://gall.dcinside.com/mini/board/view/?id=zetaw&no=69621",
+          "status": 200
+        },
+        {
+          "id": "DC-ZETAW-17973",
+          "url": "https://gall.dcinside.com/mini/board/view/?id=zetaw&no=17973",
+          "status": 200
+        },
+        {
+          "id": "DC-ZETAW-67730",
+          "url": "https://gall.dcinside.com/mini/board/view/?id=zetaw&no=67730",
+          "status": 200
+        },
+        {
+          "id": "DC-AICHAT-358925",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=aichatting&no=358925",
+          "status": 200
+        },
+        {
+          "id": "PRESS-5989855",
+          "url": "https://weekly.donga.com/culture/article/all/13/5989855/1",
+          "status": 200
+        }
+      ],
+      "apple_page": {
+        "url": "https://apps.apple.com/kr/app/id1619030760?see-all=reviews",
+        "status": 404,
+        "lookup_url": "https://itunes.apple.com/lookup?id=1619030760&country=kr",
+        "lookup_count": 0
+      }
+    }
+  },
+  "unique_play_observed": 3769,
+  "overlap_between_play_sorts": 771,
+  "exclusions": {
+    "pre_zeta": 0,
+    "no_hangul_or_empty": 10,
+    "duplicate_long_body": 0
+  },
+  "records": 3787,
+  "source_counts": {
+    "google_play_kr": 3759,
+    "chattier": 15,
+    "dcinside": 10,
+    "blog": 2,
+    "press_firsthand": 1
+  },
+  "written_records": 3784,
+  "manual_records": 78,
+  "manual_with_text": 75,
+  "manual_positive_or_enabler_attributed": 38,
+  "play_period": [
+    "2025-06-26",
+    "2026-11-30"
+  ],
+  "reviewed_period": [
+    "2024-10-14",
+    "2026-11-30"
+  ],
+  "play_star_histogram": {
+    "1": 1717,
+    "2": 490,
+    "3": 541,
+    "4": 360,
+    "5": 651
+  },
+  "play_by_month": {
+    "2026-11": 2221,
+    "2026-10": 1039,
+    "2026-09": 286,
+    "2026-08": 139,
+    "2026-07": 38,
+    "2026-06": 31,
+    "2026-04": 4,
+    "2025-06": 1
+  },
+  "play_topic_mentions": {
+    "ads": 1735,
+    "moderation": 1215,
+    "pricing": 725,
+    "reliability": 539,
+    "narrative": 533,
+    "memory": 526,
+    "immersion": 241,
+    "authorship": 238,
+    "persona": 169,
+    "archive": 164,
+    "media": 118,
+    "discovery": 85,
+    "agency": 76,
+    "companionship": 65,
+    "editing": 55,
+    "choices": 31,
+    "snapshot": 14,
+    "branch": 8,
+    "status_panel": 4,
+    "voice": 3,
+    "bookmark": 3,
+    "wand": 1
+  },
+  "play_fun_word": 621,
+  "play_text_signals": {
+    "unclear": 1093,
+    "mixed_signal": 1007,
+    "negative_signal": 987,
+    "positive_signal": 672
+  },
+  "reviewed_factors": {
+    "pricing": 15,
+    "discovery": 9,
+    "authorship": 7,
+    "immersion": 7,
+    "companionship": 7,
+    "agency": 5,
+    "narrative": 4,
+    "choices": 3,
+    "memory": 3,
+    "snapshot": 2,
+    "status_panel": 2,
+    "editing": 2,
+    "quest": 1,
+    "branch": 1,
+    "persona": 1,
+    "voice": 1
+  },
+  "reviewed_stances": {
+    "mixed": 50,
+    "negative": 14,
+    "positive": 9,
+    "descriptive": 2
+  },
+  "historical_annotations_not_returned": [],
+  "topics": {
+    "memory": "기억과 설정 유지",
+    "editing": "답변 수정과 재생성",
+    "choices": "추천 답변과 선택지",
+    "branch": "이야기 분기와 재시작",
+    "archive": "대화 보관과 방 재접속",
+    "discovery": "캐릭터와 소재 찾기",
+    "authorship": "캐릭터와 플롯 창작",
+    "agency": "역할극과 서사 선택",
+    "narrative": "서사 진행과 대화 품질",
+    "companionship": "교감과 일상 대화",
+    "immersion": "몰입과 시간 보내기",
+    "pricing": "무료 이용과 결제",
+    "ads": "광고와 이용 흐름",
+    "moderation": "콘텐츠 경고와 이용 제한",
+    "reliability": "오류·지연과 접근",
+    "media": "이미지·음성·화면",
+    "persona": "이용자 프로필과 설정",
+    "snapshot": "스냅샷",
+    "quest": "퀘스트",
+    "status_panel": "상태창",
+    "voice": "보이스·음성 대화",
+    "bookmark": "책갈피",
+    "wand": "마법봉"
+  }
+}
