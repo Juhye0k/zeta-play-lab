@@ -1,7 +1,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { classify } = require('./codebook.cjs');
-const output = path.join(__dirname, 'work');
+const annualStores = process.argv.includes('--annual-stores');
+const output = annualStores ? path.join(__dirname, 'work', 'annual') : path.join(__dirname, 'work');
 const chattier = 'https://chattier.kr/s/zeta/reviews';
 const clean = text => text.replace(/<[^>]+>/g, '').replace(/&#34;/g, '"').replace(/&amp;/g, '&').trim();
 const articles = [
@@ -84,7 +85,7 @@ async function main(){
   }
   status.chattier={url:chattier,pages:[...visited],declared,unique:ids.size,with_text:records.filter(r=>r.source==='chattier'&&r.text_present).length};
   if(declared.length && ids.size!==declared[0]) throw new Error('공개 평가 수와 카드 수가 다릅니다.');
-  for(const [id,source,published,source_url] of articles){
+  for(const [id,source,published,source_url] of annualStores ? [] : articles){
     const response=await fetch(source_url);
     await response.body?.cancel();
     status.firsthand.push({id,url:source_url,status:response.status});
