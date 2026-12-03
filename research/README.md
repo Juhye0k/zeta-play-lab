@@ -1,5 +1,7 @@
 # 제타 이용자가 즐기는 기능과 계속 쓰는 이유
 
+**[이용자 사례로 읽는 리서치 보고서](report.md)** · 이 페이지에서는 조사 범위와 데이터 조회 방법을 확인할 수 있습니다.
+
 제타에서 사람들이 다시 찾는 경험은 **마음에 드는 인물을 고른 뒤, 내가 한 말이 다음 장면과 관계를 어떻게 바꾸는지 확인하는 일**이었다. 대사를 떠올리지 못할 때는 추천 답변으로 이어 가고, 전개가 어긋나면 문장을 고치거나 이전 지점에서 갈림길을 만든다. 한편 등장인물이 스스로 사건을 만드는 맛을 좋아하는 이용자도 있었다. 설정을 기억하고 이용자가 원하는 정도만 개입할 수 있어야 두 방식 모두 오래 즐길 수 있다. [추천 답변·문맥 사례](https://play.google.com/store/apps/details?id=com.scatterlab.messenger&hl=ko&gl=KR&reviewId=816651f6-9201-4ad8-a5f9-5c7217d7a034) · [분기를 즐긴 이용자](https://babydream0606.tistory.com/1) · [등장인물이 주도하는 전개를 선호한 이용자](https://gall.dcinside.com/mgallery/board/view/?id=aichatting&no=358925)
 
 <!-- snapshot:start -->
